@@ -1,36 +1,40 @@
-\# Apache Parquet dengan Python
+\# SeaweedFS S3 Object Storage
 
 
 
-\## Install
+\## Instalasi
 
-uv pip install -r requirements.txt
+1\. Download `linux\_amd64\_full.tar.gz` dari https://github.com/seaweedfs/seaweedfs/releases
+
+2\. `tar -xvf linux\_amd64\_full.tar.gz`
+
+3\. Jalankan:
+
+&#x20;  S3\_ACCESS\_KEY=admin S3\_SECRET\_ACCESS\_KEY=secret S3\_BUCKET=my-bucket ./weed mini -dir=./data
+
+4\. S3 Endpoint: http://localhost:8333
 
 
 
-\## Tulis file
+\## Akses Python (boto3)
 
-python write.py data-01.parquet
+uv pip install boto3
 
-python write.py data-02.parquet
-
-
-
-\## Baca file
-
-python read.py data-01.parquet
-
-python read.py data-03.parquet
+python list-in-bucket.py
 
 
 
 \## Output
 
-&#x20;  col1 col2
+Bucket Name: my-bucket
 
-0     1    A
+employees.json
 
-1     2    B
+nl\_stations.csv
 
-2     3    C
+people.json
+
+users.orc
+
+users.parquet
 
