@@ -1,40 +1,38 @@
-\# SeaweedFS S3 Object Storage
+\# DuckLake: Open Table Format + Catalog
 
 
 
-\## Instalasi
+\## Instalasi DuckDB
 
-1\. Download `linux\_amd64\_full.tar.gz` dari https://github.com/seaweedfs/seaweedfs/releases
+curl https://install.duckdb.org | sh
 
-2\. `tar -xvf linux\_amd64\_full.tar.gz`
+export PATH="/home/$USER/.duckdb/cli/latest":$PATH
 
-3\. Jalankan:
-
-&#x20;  S3\_ACCESS\_KEY=admin S3\_SECRET\_ACCESS\_KEY=secret S3\_BUCKET=my-bucket ./weed mini -dir=./data
-
-4\. S3 Endpoint: http://localhost:8333
+duckdb --version
 
 
 
-\## Akses Python (boto3)
+\## Jalankan
 
-uv pip install boto3
-
-python list-in-bucket.py
+duckdb < setup.sql
 
 
 
-\## Output
+\## Hasil Snapshot
 
-Bucket Name: my-bucket
+snapshot\_id | changes
 
-employees.json
+0 | {schemas\_created=\[main]}
 
-nl\_stations.csv
+1 | {tables\_created=\[main.nl\_train\_stations], tables\_inserted\_into=\[1]}
 
-people.json
+2 | {tblins\_insert=\[1], tblins\_delete=\[1]}
 
-users.orc
 
-users.parquet
+
+\## Time Travel
+
+\- VERSION 1 -> Amsterdam Bijlmer ArenA
+
+\- VERSION 2 -> Johan Cruijff ArenA
 
