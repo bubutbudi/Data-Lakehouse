@@ -1,38 +1,36 @@
-\# DuckLake: Open Table Format + Catalog
+\# Apache Parquet dengan Python
 
 
 
-\## Instalasi DuckDB
+\## Install
 
-curl https://install.duckdb.org | sh
-
-export PATH="/home/$USER/.duckdb/cli/latest":$PATH
-
-duckdb --version
+uv pip install -r requirements.txt
 
 
 
-\## Jalankan
+\## Tulis file
 
-duckdb < setup.sql
+python write.py data-01.parquet
 
-
-
-\## Hasil Snapshot
-
-snapshot\_id | changes
-
-0 | {schemas\_created=\[main]}
-
-1 | {tables\_created=\[main.nl\_train\_stations], tables\_inserted\_into=\[1]}
-
-2 | {tblins\_insert=\[1], tblins\_delete=\[1]}
+python write.py data-02.parquet
 
 
 
-\## Time Travel
+\## Baca file
 
-\- VERSION 1 -> Amsterdam Bijlmer ArenA
+python read.py data-01.parquet
 
-\- VERSION 2 -> Johan Cruijff ArenA
+python read.py data-03.parquet
+
+
+
+\## Output
+
+&#x20;  col1 col2
+
+0     1    A
+
+1     2    B
+
+2     3    C
 
